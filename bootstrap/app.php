@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->redirectGuestsTo('/admin/login');
+        $middleware->validateCsrfTokens(except: [
+            'admin/login',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
