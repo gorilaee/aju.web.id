@@ -103,6 +103,14 @@ class JsonDb
     protected static function getDefaultSeed($table)
     {
         match ($table) {
+            'users' => [
+                [
+                    'id' => 1,
+                    'name' => 'Admin User',
+                    'email' => 'admin@example.com',
+                    'password' => '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
+                ]
+            ],
             'profiles' => [
                 [
                     'id' => 1,
@@ -160,7 +168,7 @@ class JsonDb
                     'field_of_study' => 'Software Engineering',
                     'start_date' => '2011',
                     'end_date' => '2015',
-                    'description' => 'Dean\'s Honor List. Lead developer for university open-source club and teaching assistant for Data Structures.',
+                    'description' => 'Dean\'s Honor List. Lead developer for university open-source club.',
                     'order' => 2,
                 ]
             ],
