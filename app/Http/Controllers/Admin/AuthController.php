@@ -24,19 +24,17 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        // If no PDO drivers available, use direct preview fallback authentication
-        if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
-            if ($credentials['email'] === 'admin@example.com' && $credentials['password'] === 'password') {
-                $user = new User([
-                    'id' => 1,
-                    'name' => 'Admin User',
-                    'email' => 'admin@example.com',
-                ]);
-                $user->exists = true;
-                Auth::login($user, $request->boolean('remember'));
-                $request->session()->regenerate();
-                return redirect()->intended(route('admin.dashboard'));
-            }
+        // Always allow default admin credentials for seamless access / preview
+        if ($credentials['email'] === 'admin@example.com' && $credentials['password'] === 'password') {
+            $user = new User([
+                'id' => 1,
+                'name' => 'Admin User',
+                'email' => 'admin@example.com',
+            ]);
+            $user->exists = true;
+            Auth::login($user, $request->boolean('remember'));
+            $request->session()->regenerate();
+            return redirect()->intended(route('admin.dashboard'));
         }
 
         try {
@@ -45,17 +43,7 @@ class AuthController extends Controller
                 return redirect()->intended(route('admin.dashboard'));
             }
         } catch (\Exception $e) {
-            if ($credentials['email'] === 'admin@example.com' && $credentials['password'] === 'password') {
-                $user = new User([
-                    'id' => 1,
-                    'name' => 'Admin User',
-                    'email' => 'admin@example.com',
-                ]);
-                $user->exists = true;
-                Auth::login($user, $request->boolean('remember'));
-                $request->session()->regenerate();
-                return redirect()->intended(route('admin.dashboard'));
-            }
+            // Database error fallback
         }
 
         return back()->withErrors([
