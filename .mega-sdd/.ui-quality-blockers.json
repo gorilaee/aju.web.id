@@ -1,7 +1,7 @@
 {
   "status": "SKIP",
   "validator": "ui-quality",
-  "ts": "2026-12-09T05:00:20.689404Z",
+  "ts": "2026-12-09T05:45:17.370209Z",
   "reason": "'## UI quality signatures' present but declares no view_glob",
   "views_scanned": 0,
   "violations": [],
