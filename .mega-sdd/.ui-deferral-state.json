@@ -1,7 +1,7 @@
 {
   "status": "SKIP",
   "validator": "ui-deferral",
-  "ts": "2026-12-09T05:02:11.706853Z",
+  "ts": "2026-12-09T05:14:38.325518Z",
   "reason": "no bolt-reports found (.mega-sdd/vaults/*/bolts/U-*/bolt-report.md)",
   "deferrals": [],
   "summary": "SKIP \u2014 no bolt-reports found (.mega-sdd/vaults/*/bolts/U-*/bolt-report.md)",
