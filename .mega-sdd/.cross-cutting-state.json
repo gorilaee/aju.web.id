@@ -1,0 +1,9 @@
+{
+  "status": "SKIP",
+  "validator": "cross-cutting-registration",
+  "ts": "2026-12-09T04:59:25.994552Z",
+  "reason": "pack declares no cross-cutting concern with registration_signature + registration_target_glob + registration_source_glob",
+  "missing_registration": [],
+  "summary": "SKIP \u2014 pack declares no cross-cutting concern with registration_signature + registration_target_glob + registration_source_glob",
+  "next_action": "No action \u2014 this check does not apply to the current project/pack."
+}
