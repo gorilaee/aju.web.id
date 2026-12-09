@@ -11,6 +11,9 @@ use App\Http\Controllers\Admin\SkillController;
 
 Route::get('/', [HomeController::class, 'index']);
 
+// Global login route for auth middleware redirect
+Route::get('admin/login', [AuthController::class, 'showLoginForm'])->name('login');
+
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('login', [AuthController::class, 'login'])->name('login.submit');
