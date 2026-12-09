@@ -4,13 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Profile;
+use App\Support\PostgresQuery;
 use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
     public function edit()
     {
-        $profile = Profile::first();
+        try {
+            $profile = Profile::first();
+        } catch (\Exception $e) {
+            $profile = PostgresQuery::first('profiles');
+        }
         return view('admin.profile.edit', compact('profile'));
     }
 
@@ -36,11 +41,20 @@ class ProfileController extends Controller
 
         unset($validated['resume']);
 
-        $profile = Profile::first();
-        if ($profile) {
-            $profile->update($validated);
-        } else {
-            Profile::create($validated);
+        try {
+            $profile = Profile::first();
+            if ($profile) {
+                $profile->update($validated);
+            } else {
+                Profile::create($validated);
+            }
+        } catch (\Exception $e) {
+            $existing = PostgresQuery::first('profiles');
+            if ($existing) {
+                PostgresQuery::update('profiles', $existing->id, $validated);
+            } else {
+                PostgresQuery::insert('profiles', $validated);
+            }
         }
 
         return redirect()->route('admin.profile.edit')->with('success', 'Profile updated successfully.');

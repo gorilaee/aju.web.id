@@ -4,13 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Experience;
+use App\Support\PostgresQuery;
 use Illuminate\Http\Request;
 
 class ExperienceController extends Controller
 {
     public function index()
     {
-        $experiences = Experience::orderBy('order')->get();
+        try {
+            $experiences = Experience::orderBy('order')->get();
+        } catch (\Exception $e) {
+            $experiences = PostgresQuery::select('experiences', [], 'order', 'asc');
+        }
         return view('admin.experiences.index', compact('experiences'));
     }
 
@@ -32,19 +37,27 @@ class ExperienceController extends Controller
             'order' => ['integer'],
         ]);
 
-        $validated['is_current'] = $request->has('is_current');
-        if ($validated['is_current']) {
+        $validated['is_current'] = $request->has('is_current') ? 'true' : 'false';
+        if ($request->has('is_current')) {
             $validated['end_date'] = null;
         }
 
-        Experience::create($validated);
+        try {
+            Experience::create($validated);
+        } catch (\Exception $e) {
+            PostgresQuery::insert('experiences', $validated);
+        }
 
         return redirect()->route('admin.experiences.index')->with('success', 'Experience added successfully.');
     }
 
     public function edit($id)
     {
-        $experience = Experience::findOrFail($id);
+        try {
+            $experience = Experience::findOrFail($id);
+        } catch (\Exception $e) {
+            $experience = PostgresQuery::find('experiences', $id);
+        }
         return view('admin.experiences.edit', compact('experience'));
     }
 
@@ -61,22 +74,29 @@ class ExperienceController extends Controller
             'order' => ['integer'],
         ]);
 
-        $validated['is_current'] = $request->has('is_current');
-        if ($validated['is_current']) {
+        $validated['is_current'] = $request->has('is_current') ? 'true' : 'false';
+        if ($request->has('is_current')) {
             $validated['end_date'] = null;
         }
 
-        $experience = Experience::findOrFail($id);
-        $experience->update($validated);
+        try {
+            $experience = Experience::findOrFail($id);
+            $experience->update($validated);
+        } catch (\Exception $e) {
+            PostgresQuery::update('experiences', $id, $validated);
+        }
 
         return redirect()->route('admin.experiences.index')->with('success', 'Experience updated successfully.');
     }
 
     public function destroy($id)
     {
-        $experience = Experience::findOrFail($id);
-        $experience->delete();
-
+        try {
+            $experience = Experience::findOrFail($id);
+            $experience->delete();
+        } catch (\Exception $e) {
+            PostgresQuery::delete('experiences', $id);
+        }
         return redirect()->route('admin.experiences.index')->with('success', 'Experience deleted successfully.');
     }
 }

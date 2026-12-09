@@ -4,13 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Skill;
+use App\Support\PostgresQuery;
 use Illuminate\Http\Request;
 
 class SkillController extends Controller
 {
     public function index()
     {
-        $skills = Skill::orderBy('category')->orderBy('order')->get();
+        try {
+            $skills = Skill::orderBy('category')->orderBy('order')->get();
+        } catch (\Exception $e) {
+            $skills = PostgresQuery::select('skills', [], 'order', 'asc');
+        }
         return view('admin.skills.index', compact('skills'));
     }
 
@@ -28,14 +33,22 @@ class SkillController extends Controller
             'order' => ['integer'],
         ]);
 
-        Skill::create($validated);
+        try {
+            Skill::create($validated);
+        } catch (\Exception $e) {
+            PostgresQuery::insert('skills', $validated);
+        }
 
         return redirect()->route('admin.skills.index')->with('success', 'Skill added successfully.');
     }
 
     public function edit($id)
     {
-        $skill = Skill::findOrFail($id);
+        try {
+            $skill = Skill::findOrFail($id);
+        } catch (\Exception $e) {
+            $skill = PostgresQuery::find('skills', $id);
+        }
         return view('admin.skills.edit', compact('skill'));
     }
 
@@ -48,17 +61,24 @@ class SkillController extends Controller
             'order' => ['integer'],
         ]);
 
-        $skill = Skill::findOrFail($id);
-        $skill->update($validated);
+        try {
+            $skill = Skill::findOrFail($id);
+            $skill->update($validated);
+        } catch (\Exception $e) {
+            PostgresQuery::update('skills', $id, $validated);
+        }
 
         return redirect()->route('admin.skills.index')->with('success', 'Skill updated successfully.');
     }
 
     public function destroy($id)
     {
-        $skill = Skill::findOrFail($id);
-        $skill->delete();
-
+        try {
+            $skill = Skill::findOrFail($id);
+            $skill->delete();
+        } catch (\Exception $e) {
+            PostgresQuery::delete('skills', $id);
+        }
         return redirect()->route('admin.skills.index')->with('success', 'Skill deleted successfully.');
     }
 }

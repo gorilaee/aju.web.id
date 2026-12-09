@@ -4,13 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Education;
+use App\Support\PostgresQuery;
 use Illuminate\Http\Request;
 
 class EducationController extends Controller
 {
     public function index()
     {
-        $educations = Education::orderBy('order')->get();
+        try {
+            $educations = Education::orderBy('order')->get();
+        } catch (\Exception $e) {
+            $educations = PostgresQuery::select('educations', [], 'order', 'asc');
+        }
         return view('admin.educations.index', compact('educations'));
     }
 
@@ -31,14 +36,22 @@ class EducationController extends Controller
             'order' => ['integer'],
         ]);
 
-        Education::create($validated);
+        try {
+            Education::create($validated);
+        } catch (\Exception $e) {
+            PostgresQuery::insert('educations', $validated);
+        }
 
         return redirect()->route('admin.educations.index')->with('success', 'Education added successfully.');
     }
 
     public function edit($id)
     {
-        $education = Education::findOrFail($id);
+        try {
+            $education = Education::findOrFail($id);
+        } catch (\Exception $e) {
+            $education = PostgresQuery::find('educations', $id);
+        }
         return view('admin.educations.edit', compact('education'));
     }
 
@@ -54,17 +67,24 @@ class EducationController extends Controller
             'order' => ['integer'],
         ]);
 
-        $education = Education::findOrFail($id);
-        $education->update($validated);
+        try {
+            $education = Education::findOrFail($id);
+            $education->update($validated);
+        } catch (\Exception $e) {
+            PostgresQuery::update('educations', $id, $validated);
+        }
 
         return redirect()->route('admin.educations.index')->with('success', 'Education updated successfully.');
     }
 
     public function destroy($id)
     {
-        $education = Education::findOrFail($id);
-        $education->delete();
-
+        try {
+            $education = Education::findOrFail($id);
+            $education->delete();
+        } catch (\Exception $e) {
+            PostgresQuery::delete('educations', $id);
+        }
         return redirect()->route('admin.educations.index')->with('success', 'Education deleted successfully.');
     }
 }
