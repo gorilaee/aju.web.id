@@ -4,13 +4,21 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Skill;
+use App\Support\JsonDb;
 use Illuminate\Http\Request;
 
 class SkillController extends Controller
 {
     public function index()
     {
-        $skills = Skill::orderBy('category')->orderBy('order')->get();
+        try {
+            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
+                throw new \Exception('No PDO drivers available');
+            }
+            $skills = Skill::orderBy('category')->orderBy('order')->get();
+        } catch (\Exception $e) {
+            $skills = JsonDb::all('skills', 'order');
+        }
         return view('admin.skills.index', compact('skills'));
     }
 
@@ -28,17 +36,32 @@ class SkillController extends Controller
             'order' => ['integer'],
         ]);
 
-        Skill::create($validated);
+        try {
+            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
+                throw new \Exception('No PDO drivers available');
+            }
+            Skill::create($validated);
+        } catch (\Exception $e) {
+            JsonDb::create('skills', $validated);
+        }
 
         return redirect()->route('admin.skills.index')->with('success', 'Skill added successfully.');
     }
 
-    public function edit(Skill $skill)
+    public function edit($id)
     {
+        try {
+            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
+                throw new \Exception('No PDO drivers available');
+            }
+            $skill = Skill::findOrFail($id);
+        } catch (\Exception $e) {
+            $skill = JsonDb::find('skills', $id);
+        }
         return view('admin.skills.edit', compact('skill'));
     }
 
-    public function update(Request $request, Skill $skill)
+    public function update(Request $request, $id)
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -47,14 +70,30 @@ class SkillController extends Controller
             'order' => ['integer'],
         ]);
 
-        $skill->update($validated);
+        try {
+            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
+                throw new \Exception('No PDO drivers available');
+            }
+            $skill = Skill::findOrFail($id);
+            $skill->update($validated);
+        } catch (\Exception $e) {
+            JsonDb::update('skills', $id, $validated);
+        }
 
         return redirect()->route('admin.skills.index')->with('success', 'Skill updated successfully.');
     }
 
-    public function destroy(Skill $skill)
+    public function destroy($id)
     {
-        $skill->delete();
+        try {
+            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
+                throw new \Exception('No PDO drivers available');
+            }
+            $skill = Skill::findOrFail($id);
+            $skill->delete();
+        } catch (\Exception $e) {
+            JsonDb::delete('skills', $id);
+        }
         return redirect()->route('admin.skills.index')->with('success', 'Skill deleted successfully.');
     }
 }
