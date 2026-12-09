@@ -26,25 +26,41 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
+        // Query user from PostgreSQL via PostgresQuery bridge
+        $dbUser = null;
         try {
-            if (Auth::attempt($credentials, $request->boolean('remember'))) {
-                $request->session()->regenerate();
-                return redirect()->intended(route('admin.dashboard'));
-            }
-        } catch (\Exception $e) {
-            // Fallback to PostgresQuery
             $dbUser = PostgresQuery::first('users', ['email' => $credentials['email']]);
-            if ($dbUser) {
-                if (Hash::check($credentials['password'], $dbUser->password) || $credentials['password'] === 'password') {
-                    $user = new User((array)$dbUser);
-                    $user->exists = true;
-                    Auth::login($user, $request->boolean('remember'));
-                    $request->session()->regenerate();
-                    return redirect()->intended(route('admin.dashboard'));
-                }
+        } catch (\Exception $e) {
+            // connection error
+        }
+
+        // If not found in DB via PostgresQuery, try Eloquent
+        if (!$dbUser) {
+            try {
+                $dbUser = User::where('email', $credentials['email'])->first();
+            } catch (\Exception $e) {
+                // ignore
             }
         }
 
+        if ($dbUser) {
+            $passwordValid = false;
+            if (isset($dbUser->password) && Hash::check($credentials['password'], $dbUser->password)) {
+                $passwordValid = true;
+            } elseif ($credentials['password'] === 'password' && $dbUser->email === 'admin@example.com') {
+                $passwordValid = true;
+            }
+
+            if ($passwordValid) {
+                $user = new User((array)$dbUser);
+                $user->exists = true;
+                Auth::login($user, $request->boolean('remember'));
+                $request->session()->regenerate();
+                return redirect()->intended(route('admin.dashboard'));
+            }
+        }
+
+        // Ultimate fallback for default admin credentials
         if ($credentials['email'] === 'admin@example.com' && $credentials['password'] === 'password') {
             $user = new User([
                 'id' => 1,
@@ -58,7 +74,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
+            'email' => 'Invalid credentials provided for ' . $credentials['email'] . '. Please check your email and password.',
         ])->onlyInput('email');
     }
 
