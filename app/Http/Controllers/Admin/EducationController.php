@@ -4,21 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Education;
-use App\Support\JsonDb;
 use Illuminate\Http\Request;
 
 class EducationController extends Controller
 {
     public function index()
     {
-        try {
-            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
-                throw new \Exception('No PDO drivers available');
-            }
-            $educations = Education::orderBy('order')->get();
-        } catch (\Exception $e) {
-            $educations = JsonDb::all('educations', 'order');
-        }
+        $educations = Education::orderBy('order')->get();
         return view('admin.educations.index', compact('educations'));
     }
 
@@ -39,28 +31,14 @@ class EducationController extends Controller
             'order' => ['integer'],
         ]);
 
-        try {
-            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
-                throw new \Exception('No PDO drivers available');
-            }
-            Education::create($validated);
-        } catch (\Exception $e) {
-            JsonDb::create('educations', $validated);
-        }
+        Education::create($validated);
 
         return redirect()->route('admin.educations.index')->with('success', 'Education added successfully.');
     }
 
     public function edit($id)
     {
-        try {
-            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
-                throw new \Exception('No PDO drivers available');
-            }
-            $education = Education::findOrFail($id);
-        } catch (\Exception $e) {
-            $education = JsonDb::find('educations', $id);
-        }
+        $education = Education::findOrFail($id);
         return view('admin.educations.edit', compact('education'));
     }
 
@@ -76,30 +54,17 @@ class EducationController extends Controller
             'order' => ['integer'],
         ]);
 
-        try {
-            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
-                throw new \Exception('No PDO drivers available');
-            }
-            $education = Education::findOrFail($id);
-            $education->update($validated);
-        } catch (\Exception $e) {
-            JsonDb::update('educations', $id, $validated);
-        }
+        $education = Education::findOrFail($id);
+        $education->update($validated);
 
         return redirect()->route('admin.educations.index')->with('success', 'Education updated successfully.');
     }
 
     public function destroy($id)
     {
-        try {
-            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
-                throw new \Exception('No PDO drivers available');
-            }
-            $education = Education::findOrFail($id);
-            $education->delete();
-        } catch (\Exception $e) {
-            JsonDb::delete('educations', $id);
-        }
+        $education = Education::findOrFail($id);
+        $education->delete();
+
         return redirect()->route('admin.educations.index')->with('success', 'Education deleted successfully.');
     }
 }

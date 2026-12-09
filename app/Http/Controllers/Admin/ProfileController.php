@@ -4,21 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Profile;
-use App\Support\JsonDb;
 use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
     public function edit()
     {
-        try {
-            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
-                throw new \Exception('No PDO drivers available');
-            }
-            $profile = Profile::first();
-        } catch (\Exception $e) {
-            $profile = JsonDb::first('profiles');
-        }
+        $profile = Profile::first();
         return view('admin.profile.edit', compact('profile'));
     }
 
@@ -44,24 +36,11 @@ class ProfileController extends Controller
 
         unset($validated['resume']);
 
-        try {
-            if (!extension_loaded('pdo') || count(\PDO::getAvailableDrivers()) === 0) {
-                throw new \Exception('No PDO drivers available');
-            }
-
-            $profile = Profile::first();
-            if ($profile) {
-                $profile->update($validated);
-            } else {
-                Profile::create($validated);
-            }
-        } catch (\Exception $e) {
-            $existing = JsonDb::first('profiles');
-            if ($existing) {
-                JsonDb::update('profiles', $existing->id, $validated);
-            } else {
-                JsonDb::create('profiles', $validated);
-            }
+        $profile = Profile::first();
+        if ($profile) {
+            $profile->update($validated);
+        } else {
+            Profile::create($validated);
         }
 
         return redirect()->route('admin.profile.edit')->with('success', 'Profile updated successfully.');
