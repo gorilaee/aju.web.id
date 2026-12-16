@@ -9,12 +9,23 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
 
 ## Langkah-langkah Instalasi & Menjalankan:
 
-1. **Buka Terminal / Command Prompt** di folder project:
+1. **Clone Repository & Install Dependencies**:
    ```bash
-   cd /path/to/aju.web.id
+   git clone https://github.com/gorilaee/aju.web.id.git
+   cd aju.web.id
+   composer install
    ```
 
-2. **Pastikan file `.env` sudah dikonfigurasi** dengan koneksi database lokal Anda (dan pastikan `SESSION_DRIVER=file`):
+2. **Buat dan Konfigurasi File `.env`**:
+   Salin file `.env.example` menjadi `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+   Kemudian generate Application Key:
+   ```bash
+   php artisan key:generate
+   ```
+   Sesuaikan konfigurasi database Anda di dalam `.env` (pastikan `SESSION_DRIVER=file`):
    ```env
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
@@ -30,7 +41,7 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
    CREATE DATABASE IF NOT EXISTS aju_web_id;
    ```
 
-4. **Jalankan Migrasi & Seeder Database** (gunakan `/usr/bin/php7.4` jika PHP default belum meload ekstensi `pdo_mysql`):
+4. **Jalankan Migrasi & Seeder Database**:
    ```bash
    php artisan migrate:fresh --seed
    ```
@@ -47,3 +58,4 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
 *Akun Admin default untuk CMS:*
 - **Email:** `admin@aju.web.id`
 - **Password:** `password123`
+- **URL Admin:** `http://127.0.0.1:8000/admin`
