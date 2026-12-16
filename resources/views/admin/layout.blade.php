@@ -262,7 +262,7 @@
         <li><a href="{{ route('admin.careers.index') }}" class="{{ request()->routeIs('admin.careers.*') ? 'active' : '' }}" onclick="toggleMenu()">Careers</a></li>
         <li><a href="{{ route('admin.skills.index') }}" class="{{ request()->routeIs('admin.skills.*') ? 'active' : '' }}" onclick="toggleMenu()">Skills</a></li>
         <li><a href="{{ route('admin.blogs.index') }}" class="{{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}" onclick="toggleMenu()">Blogs</a></li>
-        <li><a href="/" target="_blank">Live Site ↗</a></li>
+        <li><a href="{{ url('/') }}" target="_blank">Live Site ↗</a></li>
       </ul>
       <div class="signout-box">
         <form action="{{ route('admin.logout') }}" method="POST">
