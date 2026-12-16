@@ -3,7 +3,7 @@
 Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer lokal Anda.
 
 ## Prasyarat
-- PHP 7.4 atau PHP 8.3 / 8.4
+- PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, atau 8.5
 - Composer (PHP Package Manager)
 - MySQL Database (`localhost:3306`, user: `root`, password: `your_db_password`)
 
@@ -18,11 +18,11 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
    ```bash
    cd aju.web.id
    ```
-   *Tips Troubleshooting:* Jika Anda mendapati error `Composer could not find a composer.json file`, jalankan `ls` (Linux/Mac) atau `dir` (Windows) untuk memastikan file `composer.json` ada di direktori Anda saat ini. Jika ternyata ada folder `aju.web.id` di dalam folder Anda, masuklah ke dalam folder tersebut (`cd aju.web.id`).
+   *Tips Troubleshooting:* Jika mendapati error `Composer could not find a composer.json file`, jalankan `ls` atau `dir` untuk memastikan Anda berada di dalam folder root project yang benar.
 
-3. **Install Dependencies**:
+3. **Install Dependencies** (Gunakan `--ignore-platform-reqs` jika Anda menggunakan versi PHP terbaru seperti PHP 8.4/8.5):
    ```bash
-   composer install
+   composer install --ignore-platform-reqs
    ```
 
 4. **Buat dan Konfigurasi File `.env`**:
@@ -45,7 +45,7 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
    SESSION_DRIVER=file
    ```
 
-5. **Buat Database di MySQL** (jika belum ada):
+5. **Buat Database di MySQL** (jarak/jika belum ada):
    ```sql
    CREATE DATABASE IF NOT EXISTS aju_web_id;
    ```
