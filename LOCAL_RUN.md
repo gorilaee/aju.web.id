@@ -18,9 +18,8 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
    ```bash
    cd aju.web.id
    ```
-   *Tips Troubleshooting:* Jika mendapati error `Composer could not find a composer.json file`, jalankan `ls` atau `dir` untuk memastikan Anda berada di dalam folder root project yang benar.
 
-3. **Install Dependencies** (Gunakan `--ignore-platform-reqs` jika Anda menggunakan versi PHP terbaru seperti PHP 8.4/8.5):
+3. **Install Dependencies** (Gunakan `--ignore-platform-reqs` jika menggunakan PHP 8.4/8.5):
    ```bash
    composer install --ignore-platform-reqs
    ```
@@ -45,7 +44,7 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
    SESSION_DRIVER=file
    ```
 
-5. **Buat Database di MySQL** (jarak/jika belum ada):
+5. **Buat Database di MySQL** (jika belum ada):
    ```sql
    CREATE DATABASE IF NOT EXISTS aju_web_id;
    ```
@@ -55,16 +54,22 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
    php artisan migrate:fresh --seed
    ```
 
-7. **Jalankan Server Lokal**:
-   ```bash
-   php artisan serve
-   ```
+7. **Jalankan Server Lokal (Pilih salah satu cara):**
 
-8. **Buka di Browser**:
-   Buka browser dan akses **`http://127.0.0.1:8000`**.
+   * **Cara A (Sangat Direkomendasikan untuk Laravel - Tanpa Konfigurasi Apache/XAMPP):**
+     Jalankan build-in development server Laravel dari terminal di dalam folder project:
+     ```bash
+     php artisan serve
+     ```
+     Buka browser di: **`http://127.0.0.1:8000`**
+
+   * **Cara B (Jika Menggunakan Apache / XAMPP htdocs):**
+     Jika Anda menempatkan project di dalam folder `htdocs`, pastikan Anda mengakses folder **`public/`**-nya, bukan folder utamanya:
+     **`http://localhost/aju_web_id/public/`**
+     *(Karena entry point utama Laravel berada di dalam folder `public/index.php`).*
 
 ---
 *Akun Admin default untuk CMS:*
 - **Email:** `admin@aju.web.id`
 - **Password:** `password123`
-- **URL Admin:** `http://127.0.0.1:8000/admin`
+- **URL Admin:** `http://127.0.0.1:8000/admin` (atau `/aju_web_id/public/admin` jika via XAMPP)
