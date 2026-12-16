@@ -9,14 +9,22 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
 
 ## Langkah-langkah Instalasi & Menjalankan:
 
-1. **Clone Repository & Install Dependencies**:
+1. **Clone Repository**:
    ```bash
    git clone https://github.com/gorilaee/aju.web.id.git
+   ```
+
+2. **Masuk ke Folder Project** (PENTING: Pastikan Anda berada di dalam folder project sebelum menjalankan perintah Composer):
+   ```bash
    cd aju.web.id
+   ```
+
+3. **Install Dependencies**:
+   ```bash
    composer install
    ```
 
-2. **Buat dan Konfigurasi File `.env`**:
+4. **Buat dan Konfigurasi File `.env`**:
    Salin file `.env.example` menjadi `.env`:
    ```bash
    cp .env.example .env
@@ -36,22 +44,22 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
    SESSION_DRIVER=file
    ```
 
-3. **Buat Database di MySQL** (jika belum ada):
+5. **Buat Database di MySQL** (jika belum ada):
    ```sql
    CREATE DATABASE IF NOT EXISTS aju_web_id;
    ```
 
-4. **Jalankan Migrasi & Seeder Database**:
+6. **Jalankan Migrasi & Seeder Database**:
    ```bash
    php artisan migrate:fresh --seed
    ```
 
-5. **Jalankan Server Lokal**:
+7. **Jalankan Server Lokal**:
    ```bash
    php artisan serve
    ```
 
-6. **Buka di Browser**:
+8. **Buka di Browser**:
    Buka browser dan akses **`http://127.0.0.1:8000`**.
 
 ---
