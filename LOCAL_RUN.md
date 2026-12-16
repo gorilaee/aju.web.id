@@ -14,10 +14,11 @@ Panduan ini menjelaskan cara menjalankan website personal dan blog di komputer l
    git clone https://github.com/gorilaee/aju.web.id.git
    ```
 
-2. **Masuk ke Folder Project** (PENTING: Pastikan Anda berada di dalam folder project sebelum menjalankan perintah Composer):
+2. **Masuk ke Folder Project**:
    ```bash
    cd aju.web.id
    ```
+   *Tips Troubleshooting:* Jika Anda mendapati error `Composer could not find a composer.json file`, jalankan `ls` (Linux/Mac) atau `dir` (Windows) untuk memastikan file `composer.json` ada di direktori Anda saat ini. Jika ternyata ada folder `aju.web.id` di dalam folder Anda, masuklah ke dalam folder tersebut (`cd aju.web.id`).
 
 3. **Install Dependencies**:
    ```bash
